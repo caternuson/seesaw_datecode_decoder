@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+<script>
+function decode() {
+  datecode = parseInt(document.getElementById("datecode").value);
+
+  year = 2000 + (datecode & 0x7F);
+  month = (datecode >> 7) & 0x0F;
+  day = (datecode >> 11) & 0x1F;
+  product = (datecode >> 16) & 0xFFFF;
+
+  document.getElementById("output").textContent = "Product ID = " + product + "\n"
+                                                + "Year = " + year + "\n"
+                                                + "Month = " + month + "\n"
+                                                + "Day = " + day;
+}
+</script>
+</head>
+<body>
+<input id="datecode" type="number" />
+<button onclick="decode()">DECODE</button>
+<hr width="100%"/>
+<pre id="output">
+no results
+</pre>
+</body>
+</html>
